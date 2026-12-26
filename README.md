@@ -12,10 +12,28 @@ A marketing landing page for a fictional SaaS company, built with the **Next.js 
 - Call-to-action banner and footer
 - Second route `/pricing` demonstrating App Router navigation
 
+## Environment Variables
+
+Copy the committed `.env.example` file to `.env` to customize the site:
+
+```bash
+cp .env.example .env
+# PowerShell: Copy-Item .env.example .env
+```
+
+`.env` is listed in `.gitignore` and is never committed; only `.env.example` is tracked. Next.js only exposes variables prefixed with `NEXT_PUBLIC_` to the browser.
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_NAME` | `Cadence` | Product name used in metadata, navbar, and footer |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Canonical URL used for Next.js `metadataBase` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | `hello@cadence.example` | Recipient for the call-to-action `mailto:` link |
+
 ## Getting Started
 
 ```bash
 npm install
+cp .env.example .env
 npm run dev
 ```
 

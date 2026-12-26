@@ -2,9 +2,11 @@ import Link from 'next/link';
 import Navbar from '../components/Navbar';
 import PricingSection from '../components/PricingSection';
 
+const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Cadence';
+
 export const metadata = {
-  title: 'Pricing — Cadence',
-  description: 'Compare Cadence plans for starter, growth, and enterprise teams.',
+  title: `Pricing — ${siteName}`,
+  description: `Compare ${siteName} plans for starter, growth, and enterprise teams.`,
 };
 
 export default function PricingPage() {
@@ -22,8 +24,8 @@ export default function PricingPage() {
       </main>
       <footer className="site-footer">
         <div className="container footer-inner">
-          <Link className="brand" href="/"><span className="brand-icon" aria-hidden="true">◈</span> Cadence</Link>
-          <p>© {new Date().getFullYear()} Cadence Software, Inc.</p>
+          <Link className="brand" href="/"><span className="brand-icon" aria-hidden="true">◈</span> {siteName}</Link>
+          <p>© {new Date().getFullYear()} {siteName} Software, Inc.</p>
         </div>
       </footer>
     </>

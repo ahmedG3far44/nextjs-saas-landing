@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
+const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Cadence';
+
 const links = [
   { href: '/#features', label: 'Features' },
   { href: '/pricing', label: 'Pricing' },
@@ -18,7 +20,7 @@ export default function Navbar() {
       <div className="container nav-inner">
         <Link className="brand" href="/">
           <span className="brand-icon" aria-hidden="true">◈</span>
-          Cadence
+          {siteName}
         </Link>
 
         <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">

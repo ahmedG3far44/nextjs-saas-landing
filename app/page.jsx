@@ -36,6 +36,9 @@ const features = [
   },
 ];
 
+const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Cadence';
+const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@cadence.example';
+
 const testimonials = [
   {
     quote: 'Cadence replaced three different tools for us. Our weekly planning takes half the time it used to.',
@@ -151,7 +154,7 @@ export default function HomePage() {
             <p className="eyebrow">Ready when you are</p>
             <h2>Bring your team into cadence.</h2>
             <p>Set up your first workspace in minutes. Invite your team and start moving together.</p>
-            <a className="btn btn-light" href="mailto:hello@cadence.example">Start free trial</a>
+            <a className="btn btn-light" href={`mailto:${contactEmail}`}>Start free trial</a>
           </div>
         </section>
       </main>
@@ -159,9 +162,9 @@ export default function HomePage() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <Link className="brand" href="/">
-            <span className="brand-icon" aria-hidden="true">◈</span> Cadence
+            <span className="brand-icon" aria-hidden="true">◈</span> {siteName}
           </Link>
-          <p>© {new Date().getFullYear()} Cadence Software, Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {siteName} Software, Inc. All rights reserved.</p>
           <div className="footer-links">
             <Link href="/pricing">Pricing</Link>
             <Link href="/#faq">FAQ</Link>
